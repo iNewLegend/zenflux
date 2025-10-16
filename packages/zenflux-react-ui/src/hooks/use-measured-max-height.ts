@@ -1,7 +1,7 @@
 import React from "react";
 
 export function useMeasuredMaxHeight(
-    ref: React.RefObject<HTMLDivElement>,
+    ref: React.RefObject<HTMLDivElement | null>,
 ): number {
     const [ height, setHeight ] = React.useState( 0 );
 

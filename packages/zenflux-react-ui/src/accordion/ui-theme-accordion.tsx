@@ -63,7 +63,7 @@ const UIThemeAccordionItemCollapse = ( props: {
     children: any,
     height: number,
     collapsedState: UIThemeAccordionCollapseStates
-    collapsedStateRef: React.MutableRefObject<HTMLDivElement | null>,
+    collapsedStateRef: React.RefObject<HTMLDivElement | null>,
     setCollapsedState: React.Dispatch<React.SetStateAction<UIThemeAccordionCollapseStates>>,
     setIsTransitioning: React.Dispatch<React.SetStateAction<boolean>>,
     unmount?: boolean,
@@ -111,8 +111,8 @@ const UIThemeAccordionItemCollapse = ( props: {
 const UIThemeAccordionItemContent = ( props: Pick<UIThemeAccordionItemProps, 'children' | 'collapsedState' | 'setCollapsedState' | 'setIsTransitioning' | 'unmount'> ) => {
     const { children, collapsedState, setCollapsedState } = props;
 
-    const collapsedStateRef = React.useRef<null | HTMLDivElement>( null );
-    const height = useMeasuredMaxHeight( collapsedStateRef as React.RefObject<HTMLDivElement> );
+    const collapsedStateRef = React.useRef<HTMLDivElement | null>( null );
+    const height = useMeasuredMaxHeight( collapsedStateRef );
 
     const args = {
         height,
@@ -217,7 +217,7 @@ const NormalizeAccordionItem = ( props: any ) => {
     );
 };
 
-export const UIThemeAccordion = React.memo( ( props: UIThemeAccordionProps ) => {
+export function UIThemeAccordion( props: UIThemeAccordionProps ) {
     let { children } = props;
 
     let [ selectedInternal, setSelectedInternal ] = React.useState<{ [ key: string ]: boolean }>( {} );
@@ -269,4 +269,4 @@ export const UIThemeAccordion = React.memo( ( props: UIThemeAccordionProps ) => 
             </div>
         </LayoutGroup>
     );
-} );
+}
