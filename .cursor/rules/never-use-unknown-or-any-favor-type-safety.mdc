@@ -12,9 +12,10 @@ Avoid using `unknown` and `any` types. Use proper TypeScript typing with generic
 
 1. **Never use `any`** - It defeats the purpose of TypeScript
 2. **Never use `unknown`** - Use proper types or generics instead
-3. **Favor generics** - Use generic type parameters for flexible, type-safe code
-4. **Avoid type casting** - Use type guards, narrowing, or proper types instead of `as` casts
-5. **Use type inference** - Let TypeScript infer types when possible
+3. **Never use `as unknown`** - This is a double type cast hack that bypasses all type safety
+4. **Favor generics** - Use generic type parameters for flexible, type-safe code
+5. **Avoid type casting** - Use type guards, narrowing, or proper types instead of `as` casts
+6. **Use type inference** - Let TypeScript infer types when possible
 
 ## Examples
 
@@ -73,6 +74,14 @@ function processData(input: unknown) {
 }
 
 await this.api.fetch("POST", "path", input as unknown as Record<string, unknown>);
+```
+
+### ❌ Incorrect - Using `as unknown` (Double Cast Hack)
+
+```typescript
+// This bypasses ALL type checking - extremely dangerous!
+const component = MyComponent as unknown as DifferentType;
+const value = data as unknown as CompletelyDifferentType;
 ```
 
 ### ❌ Incorrect - Excessive Type Casting
