@@ -42,7 +42,7 @@ export class ChannelItemQuery extends QueryModuleBase<Channel> {
         return "channels";
     }
 
-    private registerEndpoints(): void {
+    protected registerEndpoints(): void {
         this.defineEndpoint<ChannelItemApiResponse, Channel>( "App/ChannelItem", {
             method: "GET",
             path: "v1/channels/:key",
@@ -52,13 +52,13 @@ export class ChannelItemQuery extends QueryModuleBase<Channel> {
         this.register( "POST", "App/ChannelItem", "v1/channels/:key" );
     }
 
-    protected async requestHandler( _element: DCommandFunctionComponent, request: Record<string, unknown> ): Promise<Record<string, unknown>> {
+    protected async requestHandler<TProps = Record<string, unknown>, TState = undefined>( _element: DCommandFunctionComponent<TProps, TState>, request: Record<string, unknown> ): Promise<Record<string, unknown>> {
         const meta = request.meta as { id: string };
 
         return { key: meta.id };
     }
 
-    protected async responseHandler( element: DCommandFunctionComponent, response: Response ): Promise<unknown> {
+    protected async responseHandler<TProps = Record<string, unknown>, TState = undefined>( element: DCommandFunctionComponent<TProps, TState>, response: Response ): Promise<unknown> {
         return await response.json();
     }
 

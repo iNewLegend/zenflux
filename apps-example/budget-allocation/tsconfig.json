@@ -19,19 +19,8 @@
         "allowSyntheticDefaultImports": true,
         "forceConsistentCasingInFileNames": true,
         "allowJs": true,
-        "types": [
-            "node",
-            "lib.dom",
-            "react",
-            "react-dom",
-            "react-scripts",
-            "bun-types",
-            "vite/client",
-        ],
         "typeRoots": [
-            "../../node_modules",
-            "../../node_modules/@types",
-            "../../node_modules/typescript/lib",
+            "../../node_modules/@types"
         ]
     },
     "include": [

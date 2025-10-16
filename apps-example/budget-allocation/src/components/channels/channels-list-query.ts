@@ -86,11 +86,11 @@ export class ChannelsListQuery extends QueryListModuleBase<Channel> {
         this.register( "POST", "App/ChannelsReset", "v1/channels/reset" );
     }
 
-    protected async requestHandler( element: DCommandFunctionComponent, request: Record<string, unknown> ): Promise<Record<string, unknown>> {
+    protected async requestHandler<TProps = Record<string, unknown>, TState = undefined>( element: DCommandFunctionComponent<TProps, TState>, request: Record<string, unknown> ): Promise<Record<string, unknown>> {
         return request;
     }
 
-    protected async responseHandler( element: DCommandFunctionComponent, response: Response ): Promise<unknown> {
+    protected async responseHandler<TProps = Record<string, unknown>, TState = undefined>( element: DCommandFunctionComponent<TProps, TState>, response: Response ): Promise<unknown> {
         return await response.json();
     }
 

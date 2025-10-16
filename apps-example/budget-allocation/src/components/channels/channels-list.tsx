@@ -28,7 +28,7 @@ export const ChannelsList: DCommandFunctionComponent<ChannelListProps, ChannelLi
     }
 };
 
-const $$ = withCommands( "App/ChannelsList", ChannelsList, {
+const $$ = withCommands<ChannelListProps, ChannelListState>( "App/ChannelsList", ChannelsList, {
     channels: [],
     selected: {},
 }, [
